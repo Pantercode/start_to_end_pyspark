@@ -1,4 +1,4 @@
-# start_to_end_pyspar
+# start_to_end_pyspark
 
 Pipeline em PySpark com Airflow que busca cotações diárias na API da [Alpha Vantage](https://www.alphavantage.co/) e grava em camadas raw → staging → intermediate → marts.
 
