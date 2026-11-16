@@ -1,0 +1,19 @@
+services:
+  airflow:
+    build: .
+    image: start-to-end-pyspark:latest
+    command: standalone
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      # Ambiente local: entra na UI sem login. Não use assim em produção.
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/projeto/src
+      - ./tests:/opt/projeto/tests
+      - ./data:/opt/projeto/data
